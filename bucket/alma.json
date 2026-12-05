@@ -1,12 +1,12 @@
 {
-    "version": "0.4.1648",
+    "version": "0.4.1674",
     "description": "Elegant AI Provider Orchestration",
     "homepage": "https://alma.now/",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yetone/alma-releases/releases/download/v0.4.1648/alma-0.4.1648-win-x64.exe#/dl.7z",
-            "hash": "6043c04b9b7b15feef9d38ac645278e6ec9d80bade40590a034cf476bfde49ed",
+            "url": "https://github.com/yetone/alma-releases/releases/download/v0.4.1674/alma-0.4.1674-win-x64.exe#/dl.7z",
+            "hash": "2d6645e94d1f21db15fd30dd509ead022d322772adf45ba5a9fdd3a82b0d4010",
             "installer": {
                 "script": "Remove-Item \"$dir\\`$PLUGINSDIR\" -Force -Recurse -ErrorAction SilentlyContinue"
             }
