@@ -1,0 +1,37 @@
+{
+    "version": "0.4.4",
+    "description": "白描桌面版：OCR 文字识别、表格识别转 Excel、文件扫描与批量处理工具 (Baimiao Desktop)",
+    "homepage": "https://baimiao.uzero.cn/",
+    "license": {
+        "identifier": "Proprietary"
+    },
+    "notes": [
+        "官网下载地址带时效签名参数，因此这里改用官方桌面端更新通道的固定版本包（updater/download/v<版本>/baimiao_windows.zip）。",
+        "安装包为 Tauri 的 NSIS 安装器，manifest 直接用 7-Zip 解包到应用目录，不写注册表、不创建系统卸载项。",
+        "登录状态与会员信息保存在 '%APPDATA%\\com.uzero.baimiaowin'，WebView2 缓存位于 '%LOCALAPPDATA%\\com.uzero.baimiaowin'，均在应用目录之外，升级不会丢失。",
+        "应用内置自动更新会提示新版本；通过 Scoop 管理时请改用 'scoop update baimiao'。",
+        "需要 Microsoft Edge WebView2 Runtime（Windows 11 已内置）。"
+    ],
+    "url": "https://cdn.desktop.baimiaoapp.com/updater/download/v0.4.4/baimiao_windows.zip",
+    "hash": "4101682f9bd0d0735445318138d1bb4bfeec7e8367f9025f80a7906a276c1374",
+    "installer": {
+        "script": [
+            "$setup = Get-ChildItem \"$dir\" -Filter '*setup.exe' | Select-Object -First 1",
+            "Expand-7zipArchive \"$($setup.FullName)\" -Removal",
+            "Remove-Item -Recurse -Force -LiteralPath (Join-Path \"$dir\" '$PLUGINSDIR'), (Join-Path \"$dir\" '$TEMP') -ErrorAction SilentlyContinue"
+        ]
+    },
+    "shortcuts": [
+        [
+            "白描桌面版.exe",
+            "白描"
+        ]
+    ],
+    "checkver": {
+        "url": "https://cdn.desktop.baimiaoapp.com/updater/update.json",
+        "regex": "\"name\":\\s*\"v([\\d.]+)\""
+    },
+    "autoupdate": {
+        "url": "https://cdn.desktop.baimiaoapp.com/updater/download/v$version/baimiao_windows.zip"
+    }
+}
