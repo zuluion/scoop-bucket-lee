@@ -1,0 +1,60 @@
+{
+    "version": "8.2.7.1",
+    "description": "待办事项与日历管理客户端 (To-Do List & Calendar)",
+    "homepage": "https://dida365.com/",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://dida365.com/about/tos"
+    },
+    "notes": [
+        "用户数据（登录状态、任务缓存）保存在 '%APPDATA%\\Tick_Tick'，与 Scoop 版本目录无关，升级不会丢失。",
+        "需要 Microsoft Edge WebView2 Runtime（Windows 11 已内置）。"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://cdn.dida365.cn/download/win64/dida_win_setup_release_x64_8271.exe",
+            "hash": "c329ede51451aca7f3947ba62478a59e5d8d4d8779aa6c5c2d134a6451350ff7"
+        },
+        "32bit": {
+            "url": "https://cdn.dida365.cn/download/win/dida_win_setup_release_x86_8271.exe",
+            "hash": "828ab7133d01176fd1b04d111fec6660f0b8dda7df959877a963c7ed682bdde6"
+        },
+        "arm64": {
+            "url": "https://cdn.dida365.cn/download/win_arm64/dida_win_setup_release_ARM64_8271.exe",
+            "hash": "374710ebb25d97d496f690f8f156ecbdfb8449d78ad0eb408dea56ff3d32ff36"
+        }
+    },
+    "innosetup": true,
+    "shortcuts": [
+        [
+            "TickTick.exe",
+            "滴答清单"
+        ]
+    ],
+    "checkver": {
+        "script": [
+            "$request = [System.Net.HttpWebRequest]::Create('https://dida365.com/static/getApp/download?type=win64')",
+            "$request.AllowAutoRedirect = $false",
+            "$request.UserAgent = 'Mozilla/5.0'",
+            "$response = $request.GetResponse()",
+            "$location = $response.Headers['Location']",
+            "$response.Close()",
+            "$location"
+        ],
+        "regex": "dida_win_setup_release_x64_(\\d)(\\d)(\\d)(\\d)\\.exe",
+        "replace": "${1}.${2}.${3}.${4}"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://cdn.dida365.cn/download/win64/dida_win_setup_release_x64_$cleanVersion.exe"
+            },
+            "32bit": {
+                "url": "https://cdn.dida365.cn/download/win/dida_win_setup_release_x86_$cleanVersion.exe"
+            },
+            "arm64": {
+                "url": "https://cdn.dida365.cn/download/win_arm64/dida_win_setup_release_ARM64_$cleanVersion.exe"
+            }
+        }
+    }
+}
