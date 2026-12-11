@@ -1,5 +1,5 @@
 {
-    "##": "The CDN returns 567 or 403 for any Referer on dl.oray.com; a sourceforge.net string in the fragment makes Scoop skip the Referer header. Silent install flags come from https://sunlogin.oray.com/news/3839.html and need administrator rights, so Scoop raises UAC.",
+    "##": "The CDN returns 567 or 403 for any Referer on dl.oray.com; a sourceforge.net string in the fragment makes Scoop skip the Referer header. The vendor installer is run silently with the flags documented at https://sunlogin.oray.com/news/3839.html into $dir\\AweSun (it always appends its own product folder). It registers AweSunService and the OrayVGC/OrayUSBVHCI drivers, so install and removal both raise UAC, and the service path follows the versioned directory, which the installer re-registers on every update.",
     "version": "16.8.0.34767",
     "description": "Sunlogin by Oray",
     "homepage": "https://sunlogin.oray.com/",
@@ -14,8 +14,8 @@
     },
     "installer": {
         "script": [
-            "$installer = Join-Path $dir \"AweSun_$version_x64.exe\"",
-            "$target = Join-Path $env:ProgramFiles 'Oray\\AweSun'",
+            "$installer = Join-Path $dir \"AweSun_${version}_x64.exe\"",
+            "$target = Join-Path $dir 'AweSun'",
             "$proc = Start-Process -FilePath $installer -ArgumentList @('--mod=install', '--cmd=install_silent', ('--path=' + $target)) -Verb RunAs -PassThru",
             "for ($i = 0; $i -lt 120 -and (Get-Process -Id $proc.Id -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 500 }",
             "$exe = Join-Path $target 'AweSun.exe'",
@@ -24,14 +24,17 @@
             "for ($i = 0; $i -lt 10; $i++) { try { Remove-Item -LiteralPath $installer -Force -ErrorAction Stop; break } catch { Start-Sleep -Seconds 3 } }"
         ]
     },
-    "uninstaller": {
-        "script": [
-            "$target = Join-Path $env:ProgramFiles 'Oray\\AweSun'",
-            "$exe = Join-Path $target 'AweSun.exe'",
-            "if (Test-Path -LiteralPath $exe) { Start-Process -FilePath $exe -ArgumentList '--mod=uninstall' -Verb RunAs }",
-            "for ($i = 0; $i -lt 120 -and (Test-Path -LiteralPath $exe); $i++) { Start-Sleep -Seconds 3 }"
+    "pre_uninstall": [
+        "$exe = Join-Path $dir 'AweSun\\AweSun.exe'",
+        "if (Test-Path -LiteralPath $exe) { Start-Process -FilePath $exe -ArgumentList '--mod=uninstall' -Verb RunAs }",
+        "for ($i = 0; $i -lt 100 -and (Test-Path -LiteralPath $exe); $i++) { Start-Sleep -Seconds 3 }"
+    ],
+    "shortcuts": [
+        [
+            "AweSun\\AweSun.exe",
+            "Sunlogin"
         ]
-    },
+    ],
     "checkver": {
         "url": "https://client-api.oray.com/softwares/SUNLOGIN_X_WINDOWS?x64=1",
         "jsonpath": "$.versionno"
