@@ -1,0 +1,53 @@
+{
+    "version": "2026.08",
+    "description": "图吧工具箱：集成 CPU、显卡、内存、硬盘、屏幕等百余款硬件检测与烤机工具的免费工具箱 (Tuba Toolbox)",
+    "homepage": "https://www.tbtool.cn/",
+    "license": "Freeware",
+    "notes": [
+        "安装包约 207 MB，安装后约 454 MB（含 800+ 个工具文件）。",
+        "个人设置保存在安装目录的 Config.ini，自定义皮肤保存在 skin\\user，两者已通过 persist 保留，升级不会丢失。",
+        "tools 目录为便携合集，CPU-Z、AIDA64、FurMark 等部分工具需要以管理员身份运行。"
+    ],
+    "url": "https://apac.tualatin.club/%E5%9B%BE%E5%90%A7%E5%B7%A5%E5%85%B7%E7%AE%B1202608%E5%AE%89%E8%A3%85%E5%8C%85.exe",
+    "hash": "md5:b5b1e170f50f192a647824e8a3126df2",
+    "installer": {
+        "args": [
+            "/VERYSILENT",
+            "/SUPPRESSMSGBOXES",
+            "/NORESTART",
+            "/SP-",
+            "/NOICONS",
+            "/CURRENTUSER",
+            "/DIR=\"$dir\""
+        ]
+    },
+    "uninstaller": {
+        "file": "unins000.exe",
+        "args": [
+            "/VERYSILENT",
+            "/SUPPRESSMSGBOXES",
+            "/NORESTART"
+        ]
+    },
+    "shortcuts": [
+        [
+            "图吧工具箱2026.exe",
+            "图吧工具箱"
+        ]
+    ],
+    "persist": [
+        "Config.ini",
+        "skin\\user"
+    ],
+    "checkver": {
+        "url": "https://www.tbtool.cn/download/",
+        "regex": "<strong>[^<>]*?(\\d{4}\\.\\d{2})</strong>"
+    },
+    "autoupdate": {
+        "url": "https://apac.tualatin.club/%E5%9B%BE%E5%90%A7%E5%B7%A5%E5%85%B7%E7%AE%B1$cleanVersion%E5%AE%89%E8%A3%85%E5%8C%85.exe",
+        "hash": {
+            "url": "https://www.tbtool.cn/download/",
+            "regex": "MD5: ([0-9A-Fa-f]{32})"
+        }
+    }
+}
