@@ -1,0 +1,44 @@
+{
+    "version": "4.4.3.261209",
+    "description": "A fantastic app to provide scroll lyrics for Spotify, with desktop lyrics, taskbar lyrics and Dynamic Lyrics Island.",
+    "homepage": "https://lyricify.app/",
+    "license": {
+        "identifier": "Freeware",
+        "url": "https://lyricify.app/"
+    },
+    "notes": [
+        "Lyricify 4 only works with Spotify. It displays lyrics and is not a music player, so start playback in Spotify first.",
+        "This package is the self-contained build, no .NET Desktop Runtime needs to be installed.",
+        "Settings are stored in '%APPDATA%\\Lyricify' and survive updates."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/WXRIW/Lyricify-App/releases/download/v4.4.3/Lyricify.for.Spotify.Ver.4.4.3.261209-release.self-contained.x64.7z",
+            "hash": "3e1f2f0c74cb0a61d793d9e93b0e9e597e63cd1c5a9edbcc9913d677b0c36db7"
+        },
+        "arm64": {
+            "url": "https://github.com/WXRIW/Lyricify-App/releases/download/v4.4.3/Lyricify.for.Spotify.Ver.4.4.3.261209-release.self-contained.Arm64.7z",
+            "hash": "a436a89f4e4a488e2638220747ba6425cd3534582346222bf58bb6b2851c044d"
+        }
+    },
+    "shortcuts": [
+        [
+            "Lyricify for Spotify.exe",
+            "Lyricify 4"
+        ]
+    ],
+    "checkver": {
+        "url": "https://github.com/WXRIW/Lyricify-App/releases",
+        "regex": "Lyricify\\.for\\.Spotify\\.Ver\\.([\\d.]+)-release\\.self-contained\\.x64\\.7z"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/WXRIW/Lyricify-App/releases/download/v$matchHead/Lyricify.for.Spotify.Ver.$version-release.self-contained.x64.7z"
+            },
+            "arm64": {
+                "url": "https://github.com/WXRIW/Lyricify-App/releases/download/v$matchHead/Lyricify.for.Spotify.Ver.$version-release.self-contained.Arm64.7z"
+            }
+        }
+    }
+}
