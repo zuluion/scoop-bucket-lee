@@ -1,13 +1,14 @@
 {
-    "version": "3.13.5.459",
+    "##": "The CDN returns 403 for any Referer on updatecdn.meeting.qq.com; a sourceforge.net string in the fragment makes Scoop skip the Referer header.",
+    "version": "3.49.3.407",
     "description": "This package installs/upgrades the Tencent Meeting(腾讯会议). Tencent Meeting displays Simplified Chinese only. For other languages, please switch to VooV Meeting.",
     "homepage": "https://meeting.tencent.com/",
     "license": {
         "identifier": "Proprietary",
         "url": "https://meeting.tencent.com/declare.html"
     },
-    "url": "https://updatecdn.meeting.qq.com/cos/c7b68b0d136b1f7dfeb35cbf52f39f97/TencentMeeting_0300000000_3.13.5.459.publish.exe#/dl.7z",
-    "hash": "md5:c7b68b0d136b1f7dfeb35cbf52f39f97",
+    "url": "https://updatecdn.meeting.qq.com/cos/7ae306d2309553a224789900caf70383/TencentMeeting_0300000000_3.49.3.407.publish.officialwebsite.exe#/dl.7z?sourceforge.net",
+    "hash": "md5:7ae306d2309553a224789900caf70383",
     "pre_install": "Rename-Item -Path \"$dir\\`$_*\" -NewName \"$version\" -Force",
     "installer": {
         "script": [
@@ -30,10 +31,10 @@
     ],
     "checkver": {
         "url": "https://meeting.tencent.com/web-service/query-download-info?q=%5B%7B%22package-type%22:%22app%22,%22channel%22:%220300000000%22,%22platform%22:%22windows%22%7D%5D&nonce=AAAAAAAAAAAAAAAA",
-        "regex": "(?sm)url.*?updatecdn.meeting.qq.com/cos/(?<url>.*?publish.exe).*?version\":\"([\\d.]+)\""
+        "regex": "\"url\":\"https://[^/]+/(?<url>[^\"]+)\",\"version\":\"([\\d.]+)\""
     },
     "autoupdate": {
-        "url": "https://updatecdn.meeting.qq.com/cos/$matchUrl#/dl.7z",
+        "url": "https://updatecdn.meeting.qq.com/$matchUrl#/dl.7z?sourceforge.net",
         "hash": {
             "url": "https://meeting.tencent.com/web-service/query-download-info?q=%5B%7B%22package-type%22:%22app%22,%22channel%22:%220300000000%22,%22platform%22:%22windows%22%7D%5D&nonce=AAAAAAAAAAAAAAAA",
             "mode": "json",
