@@ -1,0 +1,38 @@
+{
+    "version": "2.3.6",
+    "description": "Client-side file encryption and decryption that runs entirely in your browser (XChaCha20-Poly1305, Argon2id, X25519 via libsodium).",
+    "homepage": "https://hat.sh",
+    "license": "MIT",
+    "notes": [
+        "hat.sh is a browser-only web app and ships no desktop build, so this manifest installs a launcher instead of a local binary.",
+        "`hat.sh` (shim) or the Start Menu shortcut opens https://hat.sh in an Edge/Chrome app window, falling back to the default browser.",
+        "Want a fully offline copy? Self-host it with the official Docker image: https://hat.sh/about/#installation"
+    ],
+    "url": "https://github.com/zuluion/scoop-bucket-lee/releases/download/placeholder/v1/empty.zip",
+    "hash": "a4b0243ee61a3413f9bc046e3b28379dbb7bc25cbca344e1269fd58b3f54a7d9",
+    "installer": {
+        "script": [
+            "$browser = @(\"${env:ProgramFiles(x86)}\\Microsoft\\Edge\\Application\\msedge.exe\", \"$env:ProgramFiles\\Microsoft\\Edge\\Application\\msedge.exe\", \"$env:ProgramFiles\\Google\\Chrome\\Application\\chrome.exe\", \"${env:ProgramFiles(x86)}\\Google\\Chrome\\Application\\chrome.exe\") | Where-Object { Test-Path $_ } | Select-Object -First 1",
+            "$launch = if ($browser) { '@start \"\" \"{0}\" --app=https://hat.sh' -f $browser } else { '@start \"\" https://hat.sh' }",
+            "Set-Content -LiteralPath \"$dir\\hat.sh.cmd\" -Value $launch -Encoding ascii",
+            "$lnkDir = \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Scoop Apps\"",
+            "New-Item -ItemType Directory -Force -Path $lnkDir | Out-Null",
+            "if ($browser) { $shell = New-Object -ComObject WScript.Shell; $lnk = $shell.CreateShortcut(\"$lnkDir\\hat.sh.lnk\"); $lnk.TargetPath = $browser; $lnk.Arguments = '--app=https://hat.sh'; $lnk.IconLocation = \"$browser,0\"; $lnk.Description = 'hat.sh - client-side file encryption'; $lnk.Save() } else { Set-Content -LiteralPath \"$lnkDir\\hat.sh.url\" -Value '[InternetShortcut]', 'URL=https://hat.sh' }"
+        ]
+    },
+    "bin": [
+        [
+            "hat.sh.cmd",
+            "hat.sh"
+        ]
+    ],
+    "uninstaller": {
+        "script": [
+            "$lnkDir = \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Scoop Apps\"",
+            "Remove-Item -LiteralPath \"$lnkDir\\hat.sh.lnk\", \"$lnkDir\\hat.sh.url\" -ErrorAction Ignore"
+        ]
+    },
+    "checkver": {
+        "github": "https://github.com/sh-dv/hat.sh"
+    }
+}
