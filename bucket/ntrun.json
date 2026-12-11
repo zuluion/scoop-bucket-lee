@@ -1,10 +1,19 @@
 {
-    "homepage": "https://www.ntrun.com/",
-    "description": "与 Win+R 运行完美融合的快速启动 | 优秀的本地程序管理工具",
+    "##": "Portable launcher: nTrun keeps its data next to nTrun.exe (Config.ini, Subject.edb and the Goto/Bak folders), so they are persisted. None of them are shipped in the archive, and Scoop turns a missing persist entry into a directory, so the two files are pre-created in $persist_dir to get file hard links instead. Update.exe is the vendor's own updater, upgrade with 'scoop update ntrun'.",
     "version": "3.1.1",
-    "license": "",
+    "description": "Win+R quick launcher that also manages local programs, files and folders",
+    "homepage": "https://www.ntrun.com/",
+    "license": {
+        "identifier": "Freeware",
+        "url": "https://www.ntrun.com/"
+    },
     "url": "https://github.com/Sealt/nTrun/releases/download/3.1.1/nTrun_V3.1.1.7z",
     "hash": "19c491f976b303b8c5862b96e6552756560d867b6dfa54481db060396a0f09fd",
+    "pre_install": [
+        "New-Item \"$persist_dir\" -ItemType Directory -Force | Out-Null",
+        "if (!(Test-Path \"$persist_dir\\Config.ini\")) { New-Item \"$persist_dir\\Config.ini\" -ItemType File -Force | Out-Null }",
+        "if (!(Test-Path \"$persist_dir\\Subject.edb\")) { New-Item \"$persist_dir\\Subject.edb\" -ItemType File -Force | Out-Null }"
+    ],
     "bin": "nTrun.exe",
     "shortcuts": [
         [
@@ -13,11 +22,15 @@
         ]
     ],
     "persist": [
-        "Goto",
         "Config.ini",
-        "Subject.edb"
+        "Subject.edb",
+        "Goto",
+        "Bak"
     ],
-    "checkver": "github",
+    "checkver": {
+        "url": "https://github.com/Sealt/nTrun/releases",
+        "regex": "Sealt/nTrun/releases/tag/([\\d.]+)"
+    },
     "autoupdate": {
         "url": "https://github.com/Sealt/nTrun/releases/download/$version/nTrun_V$version.7z"
     }
