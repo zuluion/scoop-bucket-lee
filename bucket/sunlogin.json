@@ -1,5 +1,5 @@
 {
-    "##": "The CDN returns 567 or 403 for any Referer on dl.oray.com; a sourceforge.net string in the fragment makes Scoop skip the Referer header.",
+    "##": "The CDN returns 567 or 403 for any Referer on dl.oray.com; a sourceforge.net string in the fragment makes Scoop skip the Referer header. Silent install flags come from https://sunlogin.oray.com/news/3839.html and need administrator rights, so Scoop raises UAC.",
     "version": "16.8.0.34767",
     "description": "Sunlogin by Oray",
     "homepage": "https://sunlogin.oray.com/",
@@ -9,20 +9,27 @@
     "architecture": {
         "64bit": {
             "url": "https://dl.oray.com/sl/windows/AweSun_16.8.0.34767_x64.exe#/AweSun_16.8.0.34767_x64.exe?sourceforge.net",
-            "hash": "md5:841c123810222f1443e02c2daf997e55",
-            "shortcuts": [
-                [
-                    "AweSun_16.8.0.34767_x64.exe",
-                    "Sunlogin"
-                ]
-            ]
+            "hash": "md5:841c123810222f1443e02c2daf997e55"
         }
     },
     "installer": {
         "script": [
-            "$path = 'HKCU:\\Software\\Oray\\SunLogin\\SunloginClient'",
-            "New-Item $path -ErrorAction SilentlyContinue -Force | Out-Null",
-            "New-ItemProperty -Path $path -Name \"${version}_IsRunSeted\" -Value \"1\" -PropertyType String -ErrorAction SilentlyContinue"
+            "$installer = Join-Path $dir \"AweSun_$version_x64.exe\"",
+            "$target = Join-Path $env:ProgramFiles 'Oray\\AweSun'",
+            "$proc = Start-Process -FilePath $installer -ArgumentList @('--mod=install', '--cmd=install_silent', ('--path=' + $target)) -Verb RunAs -PassThru",
+            "for ($i = 0; $i -lt 120 -and (Get-Process -Id $proc.Id -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 500 }",
+            "$exe = Join-Path $target 'AweSun.exe'",
+            "for ($i = 0; $i -lt 60 -and !(Test-Path -LiteralPath $exe); $i++) { Start-Sleep -Seconds 3 }",
+            "if (!(Test-Path -LiteralPath $exe)) { throw 'Sunlogin silent installation failed, this build may only support interactive setup.' }",
+            "for ($i = 0; $i -lt 10; $i++) { try { Remove-Item -LiteralPath $installer -Force -ErrorAction Stop; break } catch { Start-Sleep -Seconds 3 } }"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "$target = Join-Path $env:ProgramFiles 'Oray\\AweSun'",
+            "$exe = Join-Path $target 'AweSun.exe'",
+            "if (Test-Path -LiteralPath $exe) { Start-Process -FilePath $exe -ArgumentList '--mod=uninstall' -Verb RunAs }",
+            "for ($i = 0; $i -lt 120 -and (Test-Path -LiteralPath $exe); $i++) { Start-Sleep -Seconds 3 }"
         ]
     },
     "checkver": {
@@ -37,13 +44,7 @@
                     "url": "https://client-api.oray.com/softwares/SUNLOGIN_X_WINDOWS?x64=1",
                     "mode": "json",
                     "jsonpath": "$.md5"
-                },
-                "shortcuts": [
-                    [
-                        "AweSun_$version_x64.exe",
-                        "Sunlogin"
-                    ]
-                ]
+                }
             }
         }
     }
