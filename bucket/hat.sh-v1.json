@@ -1,0 +1,27 @@
+{
+    "version": "1.5.0",
+    "description": "Legacy hat.sh v1 desktop build (Electron), kept for opening files encrypted with the old AES-256-GCM format.",
+    "homepage": "https://github.com/sh-dv/hat.sh",
+    "license": "MIT",
+    "notes": [
+        "Legacy hat.sh v1.5.0 build: Electron 9.4.4 / Chromium 83, 32-bit, unsigned by the author. The archive is the upstream build plus LICENSE-hat.sh-MIT.txt.",
+        "Installs side by side with the `hat.sh` package (v2): separate app id, shim `hat.sh-v1`, Start Menu entry `hat.sh v1 (legacy)`.",
+        "v1 encrypts with AES-256-GCM and its files are NOT compatible with hat.sh v2 (XChaCha20-Poly1305 + Argon2id). Use it only to open old v1 files; encrypt new ones with `hat.sh`.",
+        "Chromium 83 is end-of-life with known unpatched vulnerabilities, and the binary has no code signature.",
+        "Settings and cache are written to %APPDATA%\\hat.sh."
+    ],
+    "url": "https://github.com/zuluion/scoop-bucket-lee/releases/download/hat.sh-1.5.0-win/hat.sh-1.5.0-win.zip",
+    "hash": "9835e2dc5f7fb65e7ea58960ca1116de0558af87c4b636aece65bd9653cfb8a7",
+    "bin": [
+        [
+            "hat.sh.exe",
+            "hat.sh-v1"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "hat.sh.exe",
+            "hat.sh v1 (legacy)"
+        ]
+    ]
+}
