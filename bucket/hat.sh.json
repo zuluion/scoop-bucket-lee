@@ -1,36 +1,63 @@
 {
     "version": "2.3.6",
-    "description": "Client-side file encryption and decryption that runs entirely in your browser (XChaCha20-Poly1305, Argon2id, X25519 via libsodium).",
+    "description": "Client-side file encryption and decryption served from your own machine (XChaCha20-Poly1305, Argon2id, X25519 via libsodium).",
     "homepage": "https://github.com/sh-dv/hat.sh",
     "license": "MIT",
     "notes": [
-        "hat.sh is a browser-only web app and ships no desktop build, so this manifest installs a launcher instead of a local binary.",
-        "The hat.sh domain no longer serves the app (it redirects to a parked lander), so the launcher opens the official mirror https://hat.vercel.app in an Edge/Chrome app window; https://hat.now.sh runs the same build if the mirror is unreachable.",
-        "Want a fully offline copy? Self-host it with the official Docker image: https://github.com/sh-dv/hat.sh/blob/master/Dockerfile"
+        "This package ships a static build of hat.sh from upstream tag v2.3.6 and serves it locally, so it works without an internet connection.",
+        "`hat.sh` or the Start Menu shortcut starts miniserve on http://127.0.0.1:8321 (loopback only) and opens it in an Edge/Chrome app window.",
+        "The local server keeps running after the window is closed so the service worker stays usable; it is stopped on uninstall. If port 8321 is already taken, free it first."
     ],
-    "url": "https://github.com/zuluion/scoop-bucket-lee/releases/download/placeholder/v1/empty.zip",
-    "hash": "a4b0243ee61a3413f9bc046e3b28379dbb7bc25cbca344e1269fd58b3f54a7d9",
-    "installer": {
-        "script": [
-            "$url = 'https://hat.vercel.app'",
-            "$browser = @(\"${env:ProgramFiles(x86)}\\Microsoft\\Edge\\Application\\msedge.exe\", \"$env:ProgramFiles\\Microsoft\\Edge\\Application\\msedge.exe\", \"$env:ProgramFiles\\Google\\Chrome\\Application\\chrome.exe\", \"${env:ProgramFiles(x86)}\\Google\\Chrome\\Application\\chrome.exe\") | Where-Object { Test-Path $_ } | Select-Object -First 1",
-            "$launch = if ($browser) { '@start \"\" \"{0}\" --app={1}' -f $browser, $url } else { '@start \"\" {0}' -f $url }",
-            "Set-Content -LiteralPath \"$dir\\hat.sh.cmd\" -Value $launch -Encoding ascii",
-            "$lnkDir = \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Scoop Apps\"",
-            "New-Item -ItemType Directory -Force -Path $lnkDir | Out-Null",
-            "if ($browser) { $shell = New-Object -ComObject WScript.Shell; $lnk = $shell.CreateShortcut(\"$lnkDir\\hat.sh.lnk\"); $lnk.TargetPath = $browser; $lnk.Arguments = \"--app=$url\"; $lnk.IconLocation = \"$browser,0\"; $lnk.Description = 'hat.sh - client-side file encryption'; $lnk.Save() } else { Set-Content -LiteralPath \"$lnkDir\\hat.sh.url\" -Value '[InternetShortcut]', \"URL=$url\" }"
-        ]
-    },
+    "depends": ["miniserve"],
+    "url": "https://github.com/zuluion/scoop-bucket-lee/releases/download/hat.sh-2.3.6/hat.sh-2.3.6.zip",
+    "hash": "8aac7290f56204342ed0e406e8100eafd0ee045c59c7dff9cf317aa09f4d0f42",
     "bin": [
         [
             "hat.sh.cmd",
             "hat.sh"
         ]
     ],
+    "installer": {
+        "script": [
+            "$launcher = @'",
+            "$port = 8321",
+            "$root = $PSScriptRoot",
+            "$url = \"http://127.0.0.1:$port/\"",
+            "function Test-Port {",
+            "    $client = New-Object System.Net.Sockets.TcpClient",
+            "    try { $client.Connect('127.0.0.1', $port); return $true } catch { return $false } finally { $client.Dispose() }",
+            "}",
+            "if (-not (Test-Port)) {",
+            "    $mini = '__MINISERVE__'",
+            "    if (-not (Test-Path $mini)) { $mini = (Get-Command miniserve.exe -ErrorAction SilentlyContinue).Source }",
+            "    Start-Process -FilePath $mini -ArgumentList @(\"`\"$root`\"\", '-i', '127.0.0.1', '-p', \"$port\", '--index', 'index.html', '-I', '--quiet') -WindowStyle Hidden",
+            "    for ($i = 0; $i -lt 50; $i++) { Start-Sleep -Milliseconds 200; if (Test-Port) { break } }",
+            "}",
+            "$browser = @(\"${env:ProgramFiles(x86)}\\Microsoft\\Edge\\Application\\msedge.exe\", \"$env:ProgramFiles\\Microsoft\\Edge\\Application\\msedge.exe\", \"$env:ProgramFiles\\Google\\Chrome\\Application\\chrome.exe\") | Where-Object { Test-Path $_ } | Select-Object -First 1",
+            "if ($browser) { Start-Process -FilePath $browser -ArgumentList \"--app=$url\" } else { Start-Process $url }",
+            "'@",
+            "$mini = (Get-Command miniserve.exe -ErrorAction SilentlyContinue).Source",
+            "if ($mini) { $launcher = $launcher.Replace('__MINISERVE__', $mini) }",
+            "Set-Content -LiteralPath \"$dir\\launch.ps1\" -Value $launcher -Encoding ascii",
+            "Set-Content -LiteralPath \"$dir\\hat.sh.cmd\" -Value '@echo off', 'powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"%~dp0launch.ps1\"' -Encoding ascii",
+            "$appRoot = Split-Path $dir -Parent",
+            "$lnkDir = \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Scoop Apps\"",
+            "New-Item -ItemType Directory -Force -Path $lnkDir | Out-Null",
+            "$shell = New-Object -ComObject WScript.Shell",
+            "$lnk = $shell.CreateShortcut(\"$lnkDir\\hat.sh.lnk\")",
+            "$lnk.TargetPath = \"$env:SystemRoot\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\"",
+            "$lnk.Arguments = \"-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `\"$appRoot\\current\\launch.ps1`\"\"",
+            "$lnk.IconLocation = \"$appRoot\\current\\favicon.ico\"",
+            "$lnk.WindowStyle = 7",
+            "$lnk.Description = 'hat.sh - offline file encryption'",
+            "$lnk.Save()"
+        ]
+    },
     "uninstaller": {
         "script": [
             "$lnkDir = \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Scoop Apps\"",
-            "Remove-Item -LiteralPath \"$lnkDir\\hat.sh.lnk\", \"$lnkDir\\hat.sh.url\" -ErrorAction Ignore"
+            "Remove-Item -LiteralPath \"$lnkDir\\hat.sh.lnk\" -ErrorAction Ignore",
+            "Get-CimInstance Win32_Process -Filter \"Name = 'miniserve.exe'\" | Where-Object { $_.CommandLine -like '*apps\\hat.sh*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction Ignore }"
         ]
     },
     "checkver": {
