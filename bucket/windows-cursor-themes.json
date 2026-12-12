@@ -1,10 +1,10 @@
 {
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Personal backup of Windows 11 Cursors Concept HD and Deepin2 cursor themes",
     "homepage": "https://jepricreations.com/products/w11-cursor-concept-free",
     "license": "Proprietary",
-    "url": "https://github.com/zuluion/windows-cursor-themes/releases/download/v1.0.0/windows-cursor-themes-1.0.0.zip",
-    "hash": "c4a39118c22fcf845d68a945e3f26dde829f256ea54493b02cf7fdb7c27c67a2",
+    "url": "https://github.com/zuluion/windows-cursor-themes/releases/download/v1.0.1/windows-cursor-themes-1.0.1.zip",
+    "hash": "e64caaaf362fb44a20b3558b8952194ee53c6a259abddb0696af784bf03c6f30",
     "bin": [
         ["scripts\\cursor-theme.cmd", "cursor-theme"]
     ],
