@@ -1,0 +1,23 @@
+{
+    "version": "1.0.0",
+    "description": "Personal backup of Windows 11 Cursors Concept HD and Deepin2 cursor themes",
+    "homepage": "https://jepricreations.com/products/w11-cursor-concept-free",
+    "license": "Proprietary",
+    "url": "https://github.com/zuluion/windows-cursor-themes/releases/download/v1.0.0/windows-cursor-themes-1.0.0.zip",
+    "hash": "c4a39118c22fcf845d68a945e3f26dde829f256ea54493b02cf7fdb7c27c67a2",
+    "bin": [
+        ["scripts\\cursor-theme.cmd", "cursor-theme"]
+    ],
+    "persist": [
+        "cursor-backup.json",
+        "active-theme.txt"
+    ],
+    "post_install": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$dir\\scripts\\set-cursor.ps1\" -Action Apply -Root \"$dir\" -PersistDir \"$persist_dir\"",
+    "pre_uninstall": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$dir\\scripts\\set-cursor.ps1\" -Action ResetIfOurs -Root \"$dir\" -PersistDir \"$persist_dir\"",
+    "notes": [
+        "Personal backups of paid cursor themes. Please purchase from the official pages.",
+        "Concept: https://jepricreations.com/products/w11-cursor-concept-free",
+        "Deepin2: https://www.deviantart.com/alexgal23",
+        "Private asset: run 'scoop config gh_token <PAT>' before installing."
+    ]
+}
