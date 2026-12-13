@@ -1,0 +1,23 @@
+{
+    "version": "1.8",
+    "description": "An AV metadata scraper that aggregates data from multiple sites",
+    "homepage": "https://github.com/Yuukiy/JavSP",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Yuukiy/JavSP/releases/download/v1.8/JavSP-v1.8-Windows-amd64.zip",
+            "hash": "05a20badb26808a83f47926e9e76e0003280c7da929f1ce080e569c95445801a"
+        }
+    },
+    "pre_install": "if (!(Test-Path \"$dir\\config.ini\")) { New-Item -ItemType File -Path \"$dir\\config.ini\" | Out-Null }",
+    "bin": "JavSP.exe",
+    "persist": "config.ini",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Yuukiy/JavSP/releases/download/v$version/JavSP-v$version-Windows-amd64.zip"
+            }
+        }
+    }
+}
