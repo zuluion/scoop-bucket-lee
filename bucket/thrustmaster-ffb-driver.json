@@ -1,0 +1,18 @@
+{
+    "version": "2.TTRS.2026",
+    "description": "Official Thrustmaster installer for T150/T300/TMX/TX force feedback racing wheels (driver, Control Panel and firmware updater). Downloads the installer only; run it as administrator.",
+    "homepage": "https://support.thrustmaster.com/en/product/t150ffb-en/",
+    "license": "Proprietary",
+    "url": "https://ts.thrustmaster.com/download/pub/webupdate/T500RS/2026_TTRS_2.exe",
+    "hash": "fccd2dff4ecebf4a13616d6d7acb836ba668c0d327c1f5bb990947355842bc09",
+    "post_install": [
+        "Get-ChildItem \"$dir\\*.exe\" | Rename-Item -NewName 'Thrustmaster-FFB-Driver-Installer.exe'"
+    ],
+    "notes": [
+        "This package only downloads the official installer; it does not install or update the driver.",
+        "Run \"$dir\\Thrustmaster-FFB-Driver-Installer.exe\" as administrator.",
+        "Set the wheel USB switch to PS3 and connect it only when the installer prompts; reboot afterwards.",
+        "If an older driver is installed, the installer uninstalls it on the first run; run it a second time to install the new version.",
+        "Scoop cannot uninstall the driver; use the official uninstall entry in Apps & features."
+    ]
+}

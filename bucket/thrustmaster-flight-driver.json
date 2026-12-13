@@ -1,0 +1,18 @@
+{
+    "version": "3.TFHT.2026",
+    "description": "Official Thrustmaster installer for T.16000M, TCA Sidestick/Quadrant and other TM Flight Series joysticks (driver and Control Panel). Downloads the installer only; run it as administrator.",
+    "homepage": "https://support.thrustmaster.com/en/product/t16000m-en/",
+    "license": "Proprietary",
+    "url": "https://ts.thrustmaster.com/download/pub/webupdate/TFlightHOTAS/2026_TFHT_3.exe",
+    "hash": "5356d15c77738d1f0a024ba7a3a95b5ca26b6ebd819766f1c741347a0726c452",
+    "post_install": [
+        "Get-ChildItem \"$dir\\*.exe\" | Rename-Item -NewName 'Thrustmaster-Flight-Driver-Installer.exe'"
+    ],
+    "notes": [
+        "This package only downloads the official installer; it does not install or update the driver.",
+        "Run \"$dir\\Thrustmaster-Flight-Driver-Installer.exe\" as administrator.",
+        "Set the device switch to PC and connect it only when the installer prompts; reboot afterwards.",
+        "If an older driver is installed, run the installer once to uninstall it and a second time to install the new version.",
+        "Scoop cannot uninstall the driver; use the official uninstall entry in Apps & features."
+    ]
+}
