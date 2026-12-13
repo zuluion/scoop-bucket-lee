@@ -1,0 +1,47 @@
+{
+    "version": "2.17.1",
+    "description": "Cloud storage client for personal cloud download and media playback.",
+    "homepage": "https://mypikpak.com/",
+    "license": "Freeware",
+    "notes": [
+        "用户数据保存在 %APPDATA%\\PikPak，Scoop 升级/卸载不会删除。",
+        "应用内更新会安装到系统目录，建议忽略应用内更新提示，改用 scoop update pikpak。",
+        "magnet/.torrent 关联需在应用设置中手动开启。"
+    ],
+    "url": "https://download.mypikpak.net/desktop/official_PikPak.exe",
+    "hash": "6ae31f15da2b8e3d65d3e8d96a3c2f939f25f6a92fd714d0ce444f0e536a3b7c",
+    "installer": {
+        "script": [
+            "Expand-7zipArchive \"$dir\\official_PikPak.exe\" \"$dir\\inst\"",
+            "$inner = Get-ChildItem \"$dir\\inst\" -Filter 'app-64.7z' -Recurse | Select-Object -First 1",
+            "Expand-7zipArchive $inner.FullName \"$dir\"",
+            "Remove-Item \"$dir\\inst\" -Recurse -Force",
+            "Remove-Item \"$dir\\official_PikPak.exe\" -Force"
+        ]
+    },
+    "bin": "PikPak.exe",
+    "shortcuts": [
+        [
+            "PikPak.exe",
+            "PikPak"
+        ]
+    ],
+    "checkver": {
+        "script": [
+            "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12",
+            "$headers = @{ 'User-Agent' = 'Scoop' }",
+            "$token = Get-GitHubToken",
+            "if ($token) { $headers['Authorization'] = \"token $token\" }",
+            "$versions = (Invoke-RestMethod -Uri 'https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/p/PIKCLOUD/PikPak' -Headers $headers).name",
+            "$versions | Sort-Object { [version]$_ } | Select-Object -Last 1"
+        ],
+        "regex": "^([\\d.]+)$"
+    },
+    "autoupdate": {
+        "url": "https://download.mypikpak.net/desktop/official_PikPak.exe",
+        "hash": {
+            "url": "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/p/PIKCLOUD/PikPak/$version/PIKCLOUD.PikPak.installer.yaml",
+            "regex": "InstallerSha256:\\s*([A-Fa-f0-9]{64})"
+        }
+    }
+}
