@@ -1,0 +1,53 @@
+{
+    "version": "7.6.0.1089",
+    "description": "Quark Cloud Drive PC client.",
+    "homepage": "https://pan.quark.cn/",
+    "license": "Freeware",
+    "notes": [
+        "用户数据保存在 %LOCALAPPDATA%\\Quark、%APPDATA%\\Quark 和 %APPDATA%\\quark-cloud-drive，Scoop 升级/卸载不会删除。",
+        "应用内更新会安装到系统目录，建议忽略应用内更新提示，改用 scoop update quark。",
+        "浏览器/文件关联需在应用设置中手动开启。"
+    ],
+    "url": "https://umcdn.quark.cn/download/37212/quarkpc/pcquark@homepage_oficial/QuarkPC_V7.6.0.1089_pc_pf30002_(zh-cn)_release_(Build3331454-1000-x64).exe",
+    "hash": "bae6e3e10bfa9dba038bc69dc8e58e677bc956fba5e51515468e7810a0e892c0",
+    "depends": [
+        "innounp"
+    ],
+    "installer": {
+        "script": [
+            "$installer = Get-ChildItem \"$dir\" -Filter 'QuarkPC_*.exe' | Select-Object -First 1",
+            "Expand-InnoArchive $installer.FullName \"$dir\"",
+            "Remove-Item $installer.FullName -Force",
+            "Rename-Item \"$dir\\{code_GetAppExeDestName}\" \"$dir\\quark.exe\"",
+            "Rename-Item \"$dir\\{code_GetAppProxyExeDestName}\" \"$dir\\quark_proxy.exe\"",
+            "Rename-Item \"$dir\\components\\media_container\\{code_GetAppMediaContainerExeName}\" \"$dir\\components\\media_container\\media_container.exe\"",
+            "Rename-Item \"$dir\\components\\clouddrive_desktop_widget\\{code_GetAppWidgetExeName}\" \"$dir\\components\\clouddrive_desktop_widget\\clouddrive_desktop_widget.exe\""
+        ]
+    },
+    "bin": "quark.exe",
+    "shortcuts": [
+        [
+            "quark.exe",
+            "夸克网盘"
+        ]
+    ],
+    "checkver": {
+        "script": [
+            "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12",
+            "$headers = @{ 'User-Agent' = 'Scoop' }",
+            "$token = Get-GitHubToken",
+            "if ($token) { $headers['Authorization'] = \"token $token\" }",
+            "$versions = (Invoke-RestMethod -Uri 'https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/a/Alibaba/Quark' -Headers $headers).name",
+            "$latest = $versions | Sort-Object { [version]$_ } | Select-Object -Last 1",
+            "Invoke-RestMethod -Uri \"https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/a/Alibaba/Quark/$latest/Alibaba.Quark.installer.yaml\""
+        ],
+        "regex": "(?s)PackageVersion:\\s*(?<version>[\\d.]+).*?InstallerUrl:\\s*(?<url>\\S+)"
+    },
+    "autoupdate": {
+        "url": "$matchUrl",
+        "hash": {
+            "url": "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/a/Alibaba/Quark/$version/Alibaba.Quark.installer.yaml",
+            "regex": "InstallerSha256:\\s*([A-Fa-f0-9]{64})"
+        }
+    }
+}

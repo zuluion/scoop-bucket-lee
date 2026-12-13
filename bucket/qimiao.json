@@ -1,0 +1,59 @@
+{
+    "version": "4.0.2.9",
+    "description": "Game accelerator client for low-latency online gaming.",
+    "homepage": "https://www.qimiao.com/",
+    "license": "Freeware",
+    "notes": [
+        "加速器需要加载内核驱动（resources\\qimiaoSdk），首次加速时应用会请求管理员权限。",
+        "用户数据保存在 %APPDATA%\\qimiao，Scoop 升级/卸载不会删除。",
+        "应用内更新会覆盖安装目录，建议忽略应用内更新提示，改用 scoop update qimiao。"
+    ],
+    "url": "https://update.qimiao.com/soft/win/QiMiaoSetup.4.0.2.9.exe",
+    "hash": "ca248f529897ab2550bfd5f8aed9e53cbb043ac8badde9ba17fd716eda9913a1",
+    "installer": {
+        "script": [
+            "$setup = Get-ChildItem \"$dir\" -Filter 'QiMiaoSetup*.exe' | Select-Object -First 1",
+            "$bytes = [System.IO.File]::ReadAllBytes($setup.FullName)",
+            "$start = -1; $total = 0",
+            "$i = [Array]::IndexOf($bytes, [byte]0x37)",
+            "while ($i -ge 0 -and $i -le $bytes.Length - 32) {",
+            "    if (($bytes[$i+1] -eq 0x7A) -and ($bytes[$i+2] -eq 0xBC) -and ($bytes[$i+3] -eq 0xAF) -and ($bytes[$i+4] -eq 0x27) -and ($bytes[$i+5] -eq 0x1C) -and ($bytes[$i+6] -eq 0x00) -and ($bytes[$i+7] -ge 0x02) -and ($bytes[$i+7] -le 0x04)) {",
+            "        $off = [BitConverter]::ToUInt64($bytes, $i + 12)",
+            "        $size = [BitConverter]::ToUInt64($bytes, $i + 20)",
+            "        $total = 32 + $off + $size",
+            "        if ($total -gt 32 -and ($i + $total) -le $bytes.Length) { $start = $i; break }",
+            "    }",
+            "    $i = [Array]::IndexOf($bytes, [byte]0x37, $i + 1)",
+            "}",
+            "if ($start -lt 0) { abort 'Failed to locate embedded 7z payload in QiMiaoSetup.exe' }",
+            "$archive = \"$dir\\payload.7z\"",
+            "$slice = New-Object byte[] ([int]$total)",
+            "[Array]::Copy($bytes, $start, $slice, 0, [int]$total)",
+            "[System.IO.File]::WriteAllBytes($archive, $slice)",
+            "Expand-7zipArchive $archive \"$dir\"",
+            "Remove-Item $archive -Force",
+            "@('[set]','src_channel=guanwang') | Set-Content -LiteralPath \"$dir\\proto.ini\" -Encoding Ascii",
+            "@('[set]','src_channel=guanwang') | Set-Content -LiteralPath \"$dir\\user.ini\" -Encoding Ascii",
+            "Remove-Item $setup.FullName -Force"
+        ]
+    },
+    "bin": "qimiao.exe",
+    "shortcuts": [
+        [
+            "qimiao.exe",
+            "奇妙加速器"
+        ]
+    ],
+    "checkver": {
+        "script": [
+            "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12",
+            "$body = @{ key_name = 'download_package_url,channel_package_url' } | ConvertTo-Json -Compress",
+            "$r = Invoke-RestMethod -Uri 'https://userapi1.qimiao.com/tools/setting' -Method Post -ContentType 'application/json' -Body $body",
+            "($r.data | Where-Object { $_.key -eq 'download_package_url' }).value"
+        ],
+        "regex": "QiMiaoSetup\\.([\\d.]+)\\.exe"
+    },
+    "autoupdate": {
+        "url": "https://update.qimiao.com/soft/win/QiMiaoSetup.$version.exe"
+    }
+}
