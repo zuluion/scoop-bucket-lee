@@ -1,0 +1,32 @@
+{
+    "version": "7.0.7-50095",
+    "description": "Desktop utility that searches for Synology servers within the local network, maps network drives and supports Wake-on-LAN.",
+    "homepage": "https://www.synology.com/en-global/support/download",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://www.synology.com/en-global/company/legal/terms_conditions"
+    },
+    "url": "https://global.synologydownload.com/download/Utility/Assistant/7.0.7-50095/Windows/synology-assistant-7.0.7-50095.exe",
+    "hash": "bc6a0a9f627ba471416b0910467ad41e7012293981f86b33c9751a39d1654971",
+    "installer": {
+        "script": [
+            "$installer = Get-ChildItem \"$dir\\*.exe\" | Select-Object -First 1",
+            "Expand-7zipArchive $installer.FullName \"$dir\" -Removal",
+            "Remove-Item (Join-Path $dir '$PLUGINSDIR') -Recurse -Force -ErrorAction SilentlyContinue",
+            "Remove-Item \"$dir\\Uninstall.exe\" -Force -ErrorAction SilentlyContinue"
+        ]
+    },
+    "shortcuts": [
+        [
+            "DSAssistant.exe",
+            "Synology Assistant"
+        ]
+    ],
+    "checkver": {
+        "url": "https://archive.synology.com/download/Utility/Assistant",
+        "regex": "Assistant/([0-9.]+-[0-9]+)"
+    },
+    "autoupdate": {
+        "url": "https://global.synologydownload.com/download/Utility/Assistant/$version/Windows/synology-assistant-$version.exe"
+    }
+}
