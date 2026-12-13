@@ -1,0 +1,29 @@
+{
+    "version": "1.06",
+    "description": "NAT traversal client for intranet penetration and remote access.",
+    "homepage": "https://www.natpierce.cn",
+    "license": "Freeware",
+    "url": "https://download.natpierce.cn/windows/natpierce-win-v1.06.zip",
+    "hash": "bfad4b33d8601c2d6bdcc8a21bac887221c9e5e1a14f909d6a15221e7f08fa1b",
+    "pre_install": [
+        "if (!(Test-Path \"$dir\\config\")) { Set-Content \"$dir\\config\" '{\"Auto_login\": false, \"Auto_user\": \"\", \"Auto_pwd\": \"\", \"Global_pwd\": \"\", \"Users\": null}' -Encoding Ascii }",
+        "if (!(Test-Path \"$dir\\log\")) { New-Item -ItemType File \"$dir\\log\" | Out-Null }"
+    ],
+    "shortcuts": [
+        [
+            "natpierce.exe",
+            "NatPierce"
+        ]
+    ],
+    "persist": [
+        "config",
+        "log"
+    ],
+    "checkver": {
+        "url": "https://www.natpierce.cn/pc/downloads/index_new.html",
+        "regex": "windows/natpierce-win-v([0-9.]+)\\.zip"
+    },
+    "autoupdate": {
+        "url": "https://download.natpierce.cn/windows/natpierce-win-v$version.zip"
+    }
+}
