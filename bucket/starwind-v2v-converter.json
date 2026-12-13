@@ -1,0 +1,16 @@
+{
+    "version": "9.0.1.268",
+    "description": "Free V2V converter for virtual disk formats (VMDK, VHD, VHDX, QCOW2, RAW and more).",
+    "homepage": "https://www.starwindsoftware.com/starwind-v2v-converter",
+    "license": "Freeware",
+    "url": "https://github.com/zuluion/scoop-bucket-lee/releases/download/starwind-v2v-converter-9.0.1.268/StarWindV2VConverter-9.0.1.268.zip",
+    "hash": "1f36fa5d684bb7d96165436c672eb0b26ddcd9c000356a7b8c4ea8c3d3bac842",
+    "bin": "V2V_ConverterConsole.exe",
+    "shortcuts": [
+        [
+            "V2V_Converter.exe",
+            "StarWind V2V Converter"
+        ]
+    ],
+    "notes": "Official download requires email registration. This package is repackaged from the locally installed 9.0.1.268 build; version is pinned."
+}

@@ -1,0 +1,12 @@
+{
+    "version": "1.0.0",
+    "description": "DBus World Client Manager launcher.",
+    "homepage": "https://dbusworld.com/client",
+    "license": "Freeware",
+    "url": "https://dbusworld.com/uploads/launcher/DBusWorld-Launcher-100.exe",
+    "hash": "7bf5c739945780ff36b9ccabd5e9335096eef5f57b6382650b816c9d46b2851d",
+    "notes": [
+        "Installer-only package: run DBusWorld-Launcher-100.exe from the app directory to install the Client Manager.",
+        "A DBus World account with a public Steam profile is required to download client data."
+    ]
+}

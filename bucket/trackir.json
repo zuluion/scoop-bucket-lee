@@ -1,0 +1,12 @@
+{
+    "version": "5.5.3",
+    "description": "TrackIR head tracking software installer.",
+    "homepage": "https://trackir.com/download",
+    "license": "Freeware",
+    "url": "https://d2mzlempwep3hb.cloudfront.net/TrackIR5/TrackIR_5.5.3.exe",
+    "hash": "d1b00c9321a010069673764cef0fe26a5aac5ea973eb1d3884263616a77c6adb",
+    "notes": [
+        "Installer-only package: run TrackIR_5.5.3.exe from the app directory to install.",
+        "TrackIR 5 cameras with serial 268500+ require 5.4.0 or newer. TrackIR 4 hardware supports up to 5.4.2."
+    ]
+}
