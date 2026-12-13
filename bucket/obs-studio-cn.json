@@ -1,12 +1,16 @@
 {
-    "version": "28.0.3",
-    "description": "Video Recording And Live Streaming Software",
+    "version": "33.0.3",
+    "description": "Video recording and live streaming software",
     "homepage": "https://obsproject.com",
     "license": "GPL-2.0-only",
+    "notes": [
+        "Add Virtual Camera module by running: \"$dir\\core\\win-dshow\\data\\virtualcam-install.bat\"",
+        "Remove it by running: \"$dir\\core\\win-dshow\\data\\virtualcam-uninstall.bat\""
+    ],
     "architecture": {
         "64bit": {
-            "url": "https://mirrors.bfsu.edu.cn/github-release/obsproject/obs-studio/OBS%20Studio%2028.0.3/OBS-Studio-28.0.3-Full-x64.zip",
-            "hash": "cbb6b60f7bbb26f94f0392bc51fbcc92f4cafc628ab4264a65fb81491b6f02f2",
+            "url": "https://mirrors.tuna.tsinghua.edu.cn/github-release/obsproject/obs-studio/LatestRelease/OBS-Studio-33.0.3-Windows-x64.zip",
+            "hash": "18a68c325adbda6f6082d5281021a8d1e35a6432842800618e8690b71925c107",
             "shortcuts": [
                 [
                     "bin\\64bit\\obs64.exe",
@@ -14,33 +18,48 @@
                 ]
             ]
         },
-        "32bit": {
-            "url": "https://mirrors.bfsu.edu.cn/github-release/obsproject/obs-studio/OBS%20Studio%2027.2.4/OBS-Studio-27.2.4-Full-x86.zip",
-            "hash": "51bacea13391874f2902575d2d8ab6e6eb6bd7c90682c7461e7cde15dec99c22",
+        "arm64": {
+            "url": "https://mirrors.tuna.tsinghua.edu.cn/github-release/obsproject/obs-studio/LatestRelease/OBS-Studio-33.0.3-Windows-arm64.zip",
+            "hash": "be4796536a182f2c04c719b6edd7aa704ea4c083d5e511913d380ccfea00facf",
             "shortcuts": [
                 [
-                    "bin\\32bit\\obs32.exe",
+                    "bin\\64bit\\obs64.exe",
                     "OBS Studio"
                 ]
             ]
         }
     },
-    "pre_install": "if (!(Test-Path \"$persist_dir\\portable_mode.txt\")) { New-Item \"$dir\\portable_mode.txt\" | Out-Null }",
+    "pre_install": [
+        "if (-not (Test-Path \"$persist_dir\\portable_mode.txt\")) {",
+        "    New-Item -Path \"$dir\\portable_mode.txt\" -ItemType File -Force | Out-Null",
+        "}"
+    ],
+    "post_install": [
+        "'data', 'obs-plugins' | ForEach-Object {",
+        "    $source_dir = Join-Path $dir \"$_.original\"",
+        "    $destination_dir = Join-Path $dir $_",
+        "    if (Test-Path \"$source_dir\") {",
+        "        Copy-Item -Path \"$source_dir\\*\" -Destination $destination_dir -Force -Recurse",
+        "        Remove-Item -Path $source_dir -Recurse -Force -ErrorAction SilentlyContinue",
+        "    }",
+        "}"
+    ],
     "persist": [
+        "data",
         "config",
+        "obs-plugins",
         "portable_mode.txt"
     ],
     "checkver": {
-        "url": "https://obsproject.com/download",
-        "regex": "OBS-Studio-([\\d.]+)-Full-x64\\.zip"
+        "github": "https://github.com/obsproject/obs-studio"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://mirrors.bfsu.edu.cn/github-release/obsproject/obs-studio/OBS%20Studio%20$version/OBS-Studio-$version-Full-x64.zip"
+                "url": "https://mirrors.tuna.tsinghua.edu.cn/github-release/obsproject/obs-studio/LatestRelease/OBS-Studio-$version-Windows-x64.zip"
             },
-            "32bit": {
-                "url": "https://mirrors.bfsu.edu.cn/github-release/obsproject/obs-studio/OBS%20Studio%20$version/OBS-Studio-$version-Full-x86.zip"
+            "arm64": {
+                "url": "https://mirrors.tuna.tsinghua.edu.cn/github-release/obsproject/obs-studio/LatestRelease/OBS-Studio-$version-Windows-arm64.zip"
             }
         }
     }
