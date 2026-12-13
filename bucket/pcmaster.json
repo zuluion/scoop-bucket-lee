@@ -1,0 +1,24 @@
+{
+    "version": "6.2.1",
+    "description": "All-in-one Windows system toolkit: cleanup, optimization, desktop enhancement and more.",
+    "homepage": "https://mofang.ruanmei.com/",
+    "license": "Freeware",
+    "notes": [
+        "由本地 6.2.1 绿色版打包，发布在本仓库 Release；不包含用户配置（config 目录）。",
+        "卸载前先退出魔方及魔方守护，并手动清理 %APPDATA%\\pcmaster 和注册表 HKCU\\Software\\RuanMei\\PCMaster。"
+    ],
+    "url": "https://github.com/zuluion/scoop-bucket-lee/releases/download/pcmaster-6.2.1/pcmaster-6.2.1.zip",
+    "hash": "56b601aea657a2a3608eea7b3ab899dcdd63992a97bd727da41b761477f4d627",
+    "extract_dir": "PCMaster",
+    "bin": "pcmaster.exe",
+    "shortcuts": [
+        [
+            "pcmaster.exe",
+            "软媒魔方"
+        ]
+    ],
+    "persist": [
+        "config",
+        "plugins"
+    ]
+}
