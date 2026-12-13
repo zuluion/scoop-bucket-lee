@@ -1,0 +1,20 @@
+{
+    "version": "3.6",
+    "description": "Adventure-CN, a portable AutoHotkey IDE with Chinese localization and an integrated GUI designer.",
+    "homepage": "https://www.autoahk.com/archives/15290",
+    "license": "Freeware",
+    "notes": "Upstream AutoAHK IDE downloads require a login and credits; this manifest installs the archived 3.6 build from this bucket's release.",
+    "url": "https://github.com/zuluion/scoop-bucket-lee/releases/download/autoahk-ide-3.6/AutoAHK-IDE-3.6.zip",
+    "hash": "36d32c1d0baaf9d1709f30dac9db61a3cc845cf682e69bfa853a35f940a94039",
+    "shortcuts": [
+        [
+            "AutoAHK3.6-64IDE.exe",
+            "AutoAHK IDE"
+        ]
+    ],
+    "persist": [
+        "AutoAHK.ini",
+        "Sessions",
+        "temp.ini"
+    ]
+}
