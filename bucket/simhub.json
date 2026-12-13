@@ -1,0 +1,50 @@
+{
+    "version": "9.13.11",
+    "description": "Sim racing telemetry, dashboards, overlays, motion, force feedback and device support toolkit.",
+    "homepage": "https://www.simhubdash.com/",
+    "license": "Freeware",
+    "notes": [
+        "Requires WebView2, .NET Framework 4.8 and VC++ 2015-2019 runtimes; the official installer bundles them, this manifest does not.",
+        "In-app update checks are not managed by Scoop; use 'scoop update simhub' instead.",
+        "File associations and firewall rules created by the official installer are not reproduced by this manifest."
+    ],
+    "url": "https://github.com/SHWotever/SimHub/releases/download/9.13.11/SimHub.9.13.11.zip",
+    "hash": "09f0ec00bb8b6381d816038d211b6d94b9fdba3d3384d89a324dac13036d15ef",
+    "installer": {
+        "script": [
+            "$setup = Get-ChildItem \"$dir\\SimHubSetup_*.exe\" | Select-Object -First 1",
+            "$innounp = Get-HelperPath -Helper Innounp",
+            "$tmp = Join-Path $env:TEMP ('simhub-' + [guid]::NewGuid().ToString('N'))",
+            "& $innounp -x -q -y -d\"$tmp\" $setup.FullName | Out-Null",
+            "Get-ChildItem \"$tmp\\{app}\" -Force | Move-Item -Destination $dir -Force",
+            "Expand-7zipArchive (Get-ChildItem \"$tmp\\{tmp}\\Cef-*.7z\" | Select-Object -First 1).FullName \"$dir\"",
+            "Remove-Item $tmp -Recurse -Force",
+            "Remove-Item $setup.FullName -Force"
+        ]
+    },
+    "post_install": [
+        "New-Item -Path 'HKCU:\\Software\\SimHub' -Force | Out-Null",
+        "$current = Join-Path (Split-Path $dir -Parent) 'current'",
+        "Set-ItemProperty -Path 'HKCU:\\Software\\SimHub' -Name 'InstallDirectory' -Value $current",
+        "Set-ItemProperty -Path 'HKCU:\\Software\\SimHub' -Name 'LastInstalledVersion' -Value $version"
+    ],
+    "uninstaller": {
+        "script": "Remove-ItemProperty -Path 'HKCU:\\Software\\SimHub' -Name 'InstallDirectory','LastInstalledVersion' -ErrorAction SilentlyContinue"
+    },
+    "shortcuts": [
+        [
+            "SimHubWPF.exe",
+            "SimHub"
+        ]
+    ],
+    "persist": [
+        "PluginsData"
+    ],
+    "checkver": {
+        "url": "https://github.com/SHWotever/SimHub/releases/latest",
+        "regex": "tag/([0-9.]+)"
+    },
+    "autoupdate": {
+        "url": "https://github.com/SHWotever/SimHub/releases/download/$version/SimHub.$version.zip"
+    }
+}
