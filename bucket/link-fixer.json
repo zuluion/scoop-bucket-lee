@@ -1,0 +1,15 @@
+{
+    "version": "0.3.7.5",
+    "description": "Batch fix (re-link) paths inside .lnk files, aka. Windows shortcuts. Handy for moved files, folders and drives.",
+    "homepage": "https://corz.org/windows/software/accessories/LiNKFixer.php",
+    "license": "Freeware",
+    "url": "https://corz.org/machine/Windows/Software/Accessories/LiNK%20Fixer/LiNK%20Fixer.zip?download",
+    "hash": "227ad3fd806384d98844fdc454173ecaf495b4a1b5ecea3b149daf7ff3a66a34",
+    "extract_dir": "LiNK Fixer",
+    "shortcuts": [
+        [
+            "LiNK Fixer.exe",
+            "LiNK Fixer"
+        ]
+    ]
+}
