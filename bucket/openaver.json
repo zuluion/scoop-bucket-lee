@@ -1,0 +1,30 @@
+{
+    "version": "0.19.16",
+    "description": "Free open-source JAV metadata scraper that generates NFO and cover art for Jellyfin, Emby and Kodi",
+    "homepage": "https://github.com/slive777/OpenAver",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/slive777/OpenAver/releases/download/v0.19.16/OpenAver-v0.19.16-Windows-x64.zip",
+            "hash": "112382a9e3c65c4d645192e7d4c8f16ed2e316b1a693890d10f3dc799aa2efe9"
+        }
+    },
+    "extract_dir": "OpenAver",
+    "bin": "OpenAver.bat",
+    "shortcuts": [
+        [
+            "OpenAver.bat",
+            "OpenAver"
+        ]
+    ],
+    "persist": "app\\output",
+    "notes": "Requires Microsoft Edge WebView2 Runtime (preinstalled on Windows 11).",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/slive777/OpenAver/releases/download/v$version/OpenAver-v$version-Windows-x64.zip"
+            }
+        }
+    }
+}

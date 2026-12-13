@@ -1,0 +1,31 @@
+{
+    "version": "1.0.48.1",
+    "description": "Private media library manager that indexes local, WebDAV and online videos into a metadata cover wall",
+    "homepage": "https://everaver.app/",
+    "license": "Freeware",
+    "architecture": {
+        "64bit": {
+            "url": "https://everaver.app/download/EverAverHUB-1.0.48.1-win64.zip",
+            "hash": "07fa1a2fd246f9b262c51fbbdd32ac0f5cdcc4c8b3aa408897bf5db03a7b658c"
+        }
+    },
+    "bin": "EverAverHUB.exe",
+    "shortcuts": [
+        [
+            "EverAverHUB.exe",
+            "EverAver HUB"
+        ]
+    ],
+    "persist": "data",
+    "checkver": {
+        "url": "https://everaver.app/version.json",
+        "jsonpath": "$.version"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://everaver.app/download/EverAverHUB-$version-win64.zip"
+            }
+        }
+    }
+}
