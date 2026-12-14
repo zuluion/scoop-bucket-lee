@@ -1,0 +1,45 @@
+{
+    "version": "2.0.0",
+    "description": "0.5 MB native remote desktop host that streams hardware HEVC over WebRTC to any browser through Tailscale or LAN.",
+    "homepage": "https://tailremote.com/",
+    "license": "AGPL-3.0-only",
+    "notes": [
+        "需要先安装并登录 Tailscale 并开启 HTTPS 证书，或在应用内切换到 LAN / VPN 模式。",
+        "防火墙需放行 tcp:7443（网页界面）与出站 UDP（WebRTC 媒体），否则连接会卡在 checking。",
+        "命令行：tailremote status（查看地址与权限）、tailremote start / stop。",
+        "安装/更新虚拟显示器驱动时需管理员权限。"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/LewisOrton/tailremote/releases/download/v2.0.0/TailRemote-windows-x64.zip",
+            "hash": "6ab563c564409ccac4effe293b48ebb3e8191c15a18a0c6e69d0fc9598087f54"
+        }
+    },
+    "extract_dir": "TailRemote",
+    "pre_install": "Rename-Item -LiteralPath \"$dir\\tailremote.com\" -NewName 'tailremote-cli.exe'",
+    "bin": [
+        [
+            "tailremote-cli.exe",
+            "tailremote"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "TailRemote.exe",
+            "TailRemote"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/LewisOrton/tailremote"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/LewisOrton/tailremote/releases/download/v$version/TailRemote-windows-x64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/TailRemote-windows-x64.zip.sha256"
+        }
+    }
+}
