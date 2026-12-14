@@ -1,5 +1,5 @@
 {
-    "version": "4.4.3.261209",
+    "version": "4.4.4.261214",
     "description": "A fantastic app to provide scroll lyrics for Spotify, with desktop lyrics, taskbar lyrics and Dynamic Lyrics Island.",
     "homepage": "https://lyricify.app/",
     "license": {
@@ -13,12 +13,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/WXRIW/Lyricify-App/releases/download/v4.4.3/Lyricify.for.Spotify.Ver.4.4.3.261209-release.self-contained.x64.7z",
-            "hash": "3e1f2f0c74cb0a61d793d9e93b0e9e597e63cd1c5a9edbcc9913d677b0c36db7"
+            "url": "https://github.com/WXRIW/Lyricify-App/releases/download/v4.4.4/Lyricify.for.Spotify.Ver.4.4.4.261214-release.self-contained.x64.7z",
+            "hash": "dae35bf2941be06fea1e935b0f7c86b537f951c89c797153022eb8d875307f50"
         },
         "arm64": {
-            "url": "https://github.com/WXRIW/Lyricify-App/releases/download/v4.4.3/Lyricify.for.Spotify.Ver.4.4.3.261209-release.self-contained.Arm64.7z",
-            "hash": "a436a89f4e4a488e2638220747ba6425cd3534582346222bf58bb6b2851c044d"
+            "url": "https://github.com/WXRIW/Lyricify-App/releases/download/v4.4.4/Lyricify.for.Spotify.Ver.4.4.4.261214-release.self-contained.Arm64.7z",
+            "hash": "4fb43f3fa8608df518af130e265ca9567b9b2a67d6d8bcfa4f00313ce9b98e61"
         }
     },
     "shortcuts": [
