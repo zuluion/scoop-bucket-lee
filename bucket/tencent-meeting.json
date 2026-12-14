@@ -1,14 +1,14 @@
 {
     "##": "The CDN returns 403 for any Referer on updatecdn.meeting.qq.com; a sourceforge.net string in the fragment makes Scoop skip the Referer header.",
-    "version": "3.49.3.407",
+    "version": "3.50.0.441",
     "description": "This package installs/upgrades the Tencent Meeting(腾讯会议). Tencent Meeting displays Simplified Chinese only. For other languages, please switch to VooV Meeting.",
     "homepage": "https://meeting.tencent.com/",
     "license": {
         "identifier": "Proprietary",
         "url": "https://meeting.tencent.com/declare.html"
     },
-    "url": "https://updatecdn.meeting.qq.com/cos/7ae306d2309553a224789900caf70383/TencentMeeting_0300000000_3.49.3.407.publish.officialwebsite.exe#/dl.7z?sourceforge.net",
-    "hash": "md5:7ae306d2309553a224789900caf70383",
+    "url": "https://updatecdn.meeting.qq.com/cos/bd0346e14e8affa2d5d99b00e622ee1b/TencentMeeting_0300000000_3.50.0.441.publish.officialwebsite.exe#/dl.7z?sourceforge.net",
+    "hash": "md5:bd0346e14e8affa2d5d99b00e622ee1b",
     "pre_install": "Rename-Item -Path \"$dir\\`$_*\" -NewName \"$version\" -Force",
     "installer": {
         "script": [
