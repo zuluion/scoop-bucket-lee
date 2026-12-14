@@ -1,12 +1,12 @@
 {
-    "version": "1.3.5",
+    "version": "1.3.6",
     "description": "The official CLI for WeCom (Enterprise WeChat)",
     "homepage": "https://github.com/WecomTeam/wecom-cli",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://registry.npmjs.org/@wecom/cli-win32-x64/-/cli-win32-x64-1.3.5.tgz",
-            "hash": "sha1:3450468c369b9f0aac16856fe19b14ea84a88a14",
+            "url": "https://registry.npmjs.org/@wecom/cli-win32-x64/-/cli-win32-x64-1.3.6.tgz",
+            "hash": "sha1:9365027c4724d46bc7527283408925703edfe39d",
             "extract_dir": "package\\bin"
         }
     },
