@@ -1,5 +1,5 @@
 {
-    "version": "9.13.11",
+    "version": "9.13.12",
     "description": "Sim racing telemetry, dashboards, overlays, motion, force feedback and device support toolkit.",
     "homepage": "https://www.simhubdash.com/",
     "license": "Freeware",
@@ -8,8 +8,8 @@
         "In-app update checks are not managed by Scoop; use 'scoop update simhub' instead.",
         "File associations and firewall rules created by the official installer are not reproduced by this manifest."
     ],
-    "url": "https://github.com/SHWotever/SimHub/releases/download/9.13.11/SimHub.9.13.11.zip",
-    "hash": "09f0ec00bb8b6381d816038d211b6d94b9fdba3d3384d89a324dac13036d15ef",
+    "url": "https://github.com/SHWotever/SimHub/releases/download/9.13.12/SimHub.9.13.12.zip",
+    "hash": "529e81e39e604f513558fc83197bdb34e106f48c718b85ddfa9e9e560aee18f2",
     "installer": {
         "script": [
             "$setup = Get-ChildItem \"$dir\\SimHubSetup_*.exe\" | Select-Object -First 1",
@@ -37,9 +37,7 @@
             "SimHub"
         ]
     ],
-    "persist": [
-        "PluginsData"
-    ],
+    "persist": "PluginsData",
     "checkver": {
         "url": "https://github.com/SHWotever/SimHub/releases/latest",
         "regex": "tag/([0-9.]+)"
