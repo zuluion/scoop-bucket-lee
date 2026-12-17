@@ -1,0 +1,67 @@
+{
+    "version":  "2.005",
+    "description":  "Source Han Sans is a set of OpenType Pan-CJK fonts. (Simplified Chinese variant)",
+    "homepage":  "https://github.com/adobe-fonts/source-han-sans/",
+    "license":  "OFL-1.1",
+    "url":  "https://github.com/adobe-fonts/source-han-sans/releases/download/2.005R/09_SourceHanSansSC.zip",
+    "hash":  "ef7364f7ac2564be1ae9c1d74276de2653fe38b73449070398c4fc0b7e032ff1",
+    "installer":  {
+                      "script":  [
+                                     "$currentBuildNumber = [int] (Get-ItemProperty \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\").CurrentBuildNumber",
+                                     "$windows10Version1809BuildNumber = 17763",
+                                     "$isPerUserFontInstallationSupported = $currentBuildNumber -ge $windows10Version1809BuildNumber",
+                                     "if (!$isPerUserFontInstallationSupported -and !$global) {",
+                                     "    scoop uninstall $app",
+                                     "    exit 1",
+                                     "}",
+                                     "$fontInstallDir = if ($global) { \"$env:windir\\Fonts\" } else { \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\" }",
+                                     "if (-not $global) {",
+                                     "    New-Item $fontInstallDir -ItemType Directory -ErrorAction SilentlyContinue | Out-Null",
+                                     "    $accessControlList = Get-Acl $fontInstallDir",
+                                     "    $allApplicationPackagesAccessRule = New-Object System.Security.AccessControl.FileSystemAccessRule([System.Security.Principal.SecurityIdentifier]::new(\"S-1-15-2-1\"), \"ReadAndExecute\", \"ContainerInherit,ObjectInherit\", \"None\", \"Allow\")",
+                                     "    $allRestrictedApplicationPackagesAccessRule = New-Object System.Security.AccessControl.FileSystemAccessRule([System.Security.Principal.SecurityIdentifier]::new(\"S-1-15-2-2\"), \"ReadAndExecute\", \"ContainerInherit,ObjectInherit\", \"None\", \"Allow\")",
+                                     "    $accessControlList.SetAccessRule($allApplicationPackagesAccessRule)",
+                                     "    $accessControlList.SetAccessRule($allRestrictedApplicationPackagesAccessRule)",
+                                     "    Set-Acl -AclObject $accessControlList $fontInstallDir",
+                                     "}",
+                                     "$registryRoot = if ($global) { \"HKLM\" } else { \"HKCU\" }",
+                                     "$registryKey = \"${registryRoot}:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts\"",
+                                     "Get-ChildItem $dir -Recurse -Filter \u0027*.otf\u0027 | ForEach-Object {",
+                                     "    $value = if ($global) { $_.Name } else { \"$fontInstallDir\\$($_.Name)\" }",
+                                     "    New-ItemProperty -Path $registryKey -Name $_.Name.Replace($_.Extension, \u0027 (OpenType)\u0027) -Value $value -Force | Out-Null",
+                                     "    Copy-Item -LiteralPath $_.FullName -Destination $fontInstallDir -Force",
+                                     "}"
+                                 ]
+                  },
+    "pre_uninstall":  [
+                          "$fontInstallDir = if ($global) { \"$env:windir\\Fonts\" } else { \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\" }",
+                          "Get-ChildItem $dir -Recurse -Filter \u0027*.otf\u0027 | ForEach-Object {",
+                          "    Get-ChildItem $fontInstallDir -Filter $_.Name | ForEach-Object {",
+                          "        try {",
+                          "            Rename-Item $_.FullName $_.FullName -ErrorAction Stop",
+                          "        } catch {",
+                          "            Write-Host \"Cannot uninstall \u0027$app\u0027 font because it is currently in use. Close apps using it and retry.\" -Foreground DarkRed",
+                          "            exit 1",
+                          "        }",
+                          "    }",
+                          "}"
+                      ],
+    "uninstaller":  {
+                        "script":  [
+                                       "$fontInstallDir = if ($global) { \"$env:windir\\Fonts\" } else { \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\" }",
+                                       "$registryRoot = if ($global) { \"HKLM\" } else { \"HKCU\" }",
+                                       "$registryKey = \"${registryRoot}:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts\"",
+                                       "Get-ChildItem $dir -Recurse -Filter \u0027*.otf\u0027 | ForEach-Object {",
+                                       "    Remove-ItemProperty -Path $registryKey -Name $_.Name.Replace($_.Extension, \u0027 (OpenType)\u0027) -Force -ErrorAction SilentlyContinue",
+                                       "    Remove-Item \"$fontInstallDir\\$($_.Name)\" -Force -ErrorAction SilentlyContinue",
+                                       "}"
+                                   ]
+                    },
+    "checkver":  {
+                     "url":  "https://github.com/adobe-fonts/source-han-sans/releases/latest",
+                     "regex":  "tag/([\\d.]+)R"
+                 },
+    "autoupdate":  {
+                       "url":  "https://github.com/adobe-fonts/source-han-sans/releases/download/${version}R/09_SourceHanSansSC.zip"
+                   }
+}
