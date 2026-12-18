@@ -14,12 +14,45 @@
         }
     },
     "pre_install": [
-        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-*.7z\" \"$dir\"",
-        "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Force -Recurse -ErrorAction Ignore"
+        "$rdata = [System.IO.File]::ReadAllBytes(\"$dir\\.rdata\")",
+        "$start = -1; $end = -1; $search = 0",
+        "while (($i = [Array]::IndexOf($rdata, [byte]0x28, $search)) -ge 0 -and $i -le $rdata.Length - 16) {",
+        "    $search = $i + 1",
+        "    if ($rdata[$i + 1] -eq 0xB5 -and $rdata[$i + 2] -eq 0x2F -and $rdata[$i + 3] -eq 0xFD) {",
+        "        $p = $i + 4",
+        "        $fhd = $rdata[$p++]",
+        "        $single = ($fhd -shr 5) -band 1",
+        "        $chk = ($fhd -shr 2) -band 1",
+        "        if (-not $single) { $p++ }",
+        "        $p += @(0, 1, 2, 4)[$fhd -band 3]",
+        "        $fcsIdx = ($fhd -shr 6) -band 3",
+        "        $p += $(if ($single) { @(1, 2, 4, 8)[$fcsIdx] } else { @(0, 2, 4, 8)[$fcsIdx] })",
+        "        $ok = $true",
+        "        while ($p + 3 -le $rdata.Length) {",
+        "            $hdr = [int]$rdata[$p] -bor ([int]$rdata[$p + 1] -shl 8) -bor ([int]$rdata[$p + 2] -shl 16)",
+        "            $p += 3",
+        "            $last = $hdr -band 1",
+        "            $btype = ($hdr -shr 1) -band 3",
+        "            $bsize = $hdr -shr 3",
+        "            if ($btype -eq 3) { $ok = $false; break }",
+        "            $p += $(if ($btype -eq 1) { 1 } else { $bsize })",
+        "            if ($p -gt $rdata.Length) { $ok = $false; break }",
+        "            if ($last) { break }",
+        "        }",
+        "        if ($chk) { $p += 4 }",
+        "        if ($ok -and ($p - $i) -gt 1048576 -and $p -le $rdata.Length) { $start = $i; $end = $p; break }",
+        "    }",
+        "}",
+        "if ($start -lt 0) { abort 'Failed to locate embedded payload in .rdata' }",
+        "$fs = [System.IO.File]::Create(\"$dir\\payload.tar.zst\")",
+        "try { $fs.Write($rdata, $start, $end - $start) } finally { $fs.Dispose() }",
+        "$rdata = $null",
+        "Expand-7zipArchive \"$dir\\payload.tar.zst\" \"$dir\" -Removal",
+        "Remove-Item \"$dir\\.text\", \"$dir\\.rdata\", \"$dir\\.data\", \"$dir\\.pdata\", \"$dir\\.tls\", \"$dir\\.rsrc\", \"$dir\\.reloc\", \"$dir\\.idata\", \"$dir\\.edata\", \"$dir\\.rodata\", \"$dir\\_RDATA\", \"$dir\\CERTIFICATE\" -Force -Recurse -ErrorAction Ignore"
     ],
     "shortcuts": [
         [
-            "OpenCode.exe",
+            "opencode-desktop.exe",
             "OpenCode"
         ]
     ],
