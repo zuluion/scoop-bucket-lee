@@ -1,5 +1,5 @@
 {
-    "version": "2.3.0",
+    "version": "2.3.1",
     "description": "0.5 MB native remote desktop host that streams hardware HEVC over WebRTC to any browser through Tailscale or LAN.",
     "homepage": "https://tailremote.com/",
     "license": "AGPL-3.0-only",
@@ -11,7 +11,7 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/LewisOrton/tailremote/releases/download/v2.3.0/TailRemote-windows-x64.zip",
+            "url": "https://github.com/LewisOrton/tailremote/releases/download/v2.3.1/TailRemote-windows-x64.zip",
             "hash": "57032a3c6102c06374cfa889f9c6e04a59a6680f974b7810843194fba99557ae"
         }
     },
