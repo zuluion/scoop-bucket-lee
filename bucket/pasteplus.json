@@ -1,0 +1,40 @@
+{
+    "version": "0.20.1",
+    "description": "Native clipboard history, screenshot & scrolling capture, auto-zoom screen recording, pin-to-screen, collage & local Todo/QR workbench.",
+    "homepage": "https://pasteplus.akang.store/en",
+    "license": {
+        "identifier": "GPL-3.0-or-later",
+        "url": "https://github.com/k7airos/PastePlus/blob/main/LICENSE-EXCEPTION.md"
+    },
+    "notes": [
+        "需要 Windows 10 (19041+) / Windows 11 x64。",
+        "数据默认保存在 %LOCALAPPDATA%\\PastePlusData\\（可在设置 › 历史与存储 › 数据位置中迁移，或通过 HKCU\\Software\\PastePlus 的 DataDirectory 指定）。",
+        "应用内置 Velopack 自动更新检查；为避免与 Scoop 管理冲突，建议通过 scoop update 更新。"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/k7airos/PastePlus/releases/download/windows-v0.20.1/PastePlus-Windows-0.20.1-46-x64-Portable.zip",
+            "hash": "cad7d4be541bd7abaa3699625c668cc3eaeafe1e030d8b5adf3d8a16ce88cd67"
+        }
+    },
+    "shortcuts": [
+        [
+            "PastePlus.exe",
+            "PastePlus"
+        ]
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/k7airos/PastePlus/releases?per_page=100",
+        "regex": "PastePlus-Windows-([\\d.]+)-(?<build>\\d+)-x64-Portable\\.zip"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/k7airos/PastePlus/releases/download/windows-v$version/PastePlus-Windows-$version-$matchBuild-x64-Portable.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    }
+}
