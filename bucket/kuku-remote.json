@@ -1,0 +1,38 @@
+{
+    "version": "0.1.9.026",
+    "description": "Open-source, end-to-end encrypted cross-platform remote desktop written in Rust.",
+    "homepage": "https://remote.kukuvm.com",
+    "license": "AGPL-3.0-only",
+    "notes": [
+        "需要 Windows 10/11 及 Microsoft Edge WebView2 运行时（Windows 7/8/8.1 请使用 Release 中的 KuKu-Remote-Lite-windows-x64.exe）。",
+        "应用数据保存在 %APPDATA%\\KuKuRemote（WebView2 配置在 %LOCALAPPDATA%\\KuKuRemote）。",
+        "如需 UAC 安全桌面（Winlogon）画面采集与控制，请以管理员身份运行：kuku-remote-app.exe --ensure-windows-service。",
+        "卸载前若曾注册系统服务，请以管理员身份停止并删除 KuKuRemoteService（sc.exe stop / delete KuKuRemoteService）。"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.026/KuKu-Remote-windows-x64-setup.exe#/dl.7z",
+            "hash": "e9d95456d777b49cd49296783ed9022a1f274403b18dcaeb9c6f40b3cf4a66dd"
+        }
+    },
+    "pre_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\uninst*\" -Force -Recurse",
+    "shortcuts": [
+        [
+            "kuku-remote-app.exe",
+            "KuKu Remote"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/kukuvm/kuku-remote"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/kukuvm/kuku-remote/releases/download/v$version/KuKu-Remote-windows-x64-setup.exe#/dl.7z"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/KuKu-Remote-windows-x64-setup.exe.sha256"
+        }
+    }
+}
