@@ -1,0 +1,30 @@
+{
+    "version": "0.1.9.026",
+    "description": "CLI and MCP stdio gateway for KuKu Remote.",
+    "homepage": "https://remote.kukuvm.com",
+    "license": "AGPL-3.0-only",
+    "notes": [
+        "KuKu Remote 命令行与 MCP stdio 客户端（可配合桌面端或无头 agent 使用）。",
+        "常用命令：kuku auth login、kuku remote devices / connect / exec / cp / ls / snap / tunnel、kuku mcp stdio。"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.026/kuku-windows-x64.exe#/kuku.exe",
+            "hash": "85b6e49a9633a2c2043a32e21558f5a4294d97f49b4d4a4ca4a05e515802231f"
+        }
+    },
+    "bin": "kuku.exe",
+    "checkver": {
+        "github": "https://github.com/kukuvm/kuku-remote"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/kukuvm/kuku-remote/releases/download/v$version/kuku-windows-x64.exe#/kuku.exe"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/kuku-windows-x64.exe.sha256"
+        }
+    }
+}
