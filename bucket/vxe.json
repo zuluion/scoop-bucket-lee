@@ -1,0 +1,38 @@
+{
+    "version": "3.5.0",
+    "description": "System tray tool for monitoring battery levels of wireless mice, keyboards, headsets, and gamepads on Windows.",
+    "homepage": "https://github.com/xuexinxs/VXE",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/xuexinxs/VXE/releases/download/v3.5.0/VXE.exe",
+            "hash": "7b2ae0973cf71587c164283bd0d12d72e44013511a649fc75e744c15551b3c3c"
+        }
+    },
+    "pre_install": [
+        "ensure \"$persist_dir\" | Out-Null",
+        "'config.json', 'background.dat' | ForEach-Object { if (Test-Path \"$persist_dir\\$_\") { Copy-Item \"$persist_dir\\$_\" \"$dir\\$_\" -Force } }"
+    ],
+    "pre_uninstall": [
+        "ensure \"$persist_dir\" | Out-Null",
+        "'config.json', 'background.dat' | ForEach-Object { if (Test-Path \"$dir\\$_\") { Copy-Item \"$dir\\$_\" \"$persist_dir\\$_\" -Force } elseif (Test-Path \"$persist_dir\\$_\") { Remove-Item \"$persist_dir\\$_\" -Force } }"
+    ],
+    "shortcuts": [
+        [
+            "VXE.exe",
+            "VXE"
+        ]
+    ],
+    "persist": [
+        "card-images",
+        "device_profiles"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/xuexinxs/VXE/releases/download/v$version/VXE.exe"
+            }
+        }
+    }
+}
