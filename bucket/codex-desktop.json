@@ -1,5 +1,5 @@
 {
-    "version": "26.1218.5643.0",
+    "version": "26.1218.6710.0",
     "description": "OpenAI Codex desktop app — AI agentic coding for Windows",
     "homepage": "https://openai.com/codex/",
     "license": {
@@ -13,12 +13,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Wangnov/codex-app-mirror/releases/download/codex-app-26.1218.42203/OpenAI.Codex_26.1218.5643.0_x64__2p2nqsd0c76g0.Msix#/dl.zip",
-            "hash": "4e644653ae362af2d86bbbac2cf781282217782c3a75c9437e14eaedcaf4b88e"
+            "url": "https://github.com/Wangnov/codex-app-mirror/releases/download/codex-app-26.1218.51550/OpenAI.Codex_26.1218.6710.0_x64__2p2nqsd0c76g0.Msix#/dl.zip",
+            "hash": "d98ac5f5b85e76103f81706838c31a6efb944c6ae358f1cfad10b2970bbdf912"
         },
         "arm64": {
-            "url": "https://github.com/Wangnov/codex-app-mirror/releases/download/codex-app-26.1218.42203/OpenAI.Codex_26.1218.5643.0_arm64__2p2nqsd0c76g0.Msix#/dl.zip",
-            "hash": "c452cff4db8d182725e22f6b314c6af39a658359c5fd20d74d1930dd0df29db1"
+            "url": "https://github.com/Wangnov/codex-app-mirror/releases/download/codex-app-26.1218.51550/OpenAI.Codex_26.1218.6710.0_arm64__2p2nqsd0c76g0.Msix#/dl.zip",
+            "hash": "4009bdfc74261dde48973a1a1bf7bb5d04a10bee9fa86c462a6286859e5484db"
         }
     },
     "shortcuts": [
