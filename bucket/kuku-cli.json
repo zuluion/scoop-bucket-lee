@@ -1,5 +1,5 @@
 {
-    "version": "0.1.9.037",
+    "version": "0.1.9.038",
     "description": "CLI and MCP stdio gateway for KuKu Remote.",
     "homepage": "https://remote.kukuvm.com",
     "license": "AGPL-3.0-only",
@@ -9,8 +9,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.037/kuku-windows-x64.exe#/kuku.exe",
-            "hash": "c37c6a5aafb05ed3c2c5dc7d509ea67bff4b49171b7983eeeb1a393a5b7cdabc"
+            "url": "https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.038/kuku-windows-x64.exe#/kuku.exe",
+            "hash": "8e64de7765bb81f847fc5bdbccd8c9721e15d0e57dffe13c1d7ec0c95d5f45ed"
         }
     },
     "bin": "kuku.exe",
