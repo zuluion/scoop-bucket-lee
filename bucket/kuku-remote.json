@@ -1,5 +1,5 @@
 {
-    "version": "0.1.9.037",
+    "version": "0.1.9.038",
     "description": "Open-source, end-to-end encrypted cross-platform remote desktop written in Rust.",
     "homepage": "https://remote.kukuvm.com",
     "license": "AGPL-3.0-only",
@@ -11,8 +11,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.037/KuKu-Remote-windows-x64-setup.exe#/dl.7z",
-            "hash": "3bc0e725e08abc0e0c8cde248104d9d92dae05691e93be2937a165d2a14c8e87"
+            "url": "https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.038/KuKu-Remote-windows-x64-setup.exe#/dl.7z",
+            "hash": "50c7beabdca719d8b91c66f787b797a558f59a7509c5027154d8d166730cb772"
         }
     },
     "pre_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\uninst*\" -Force -Recurse",
