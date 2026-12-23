@@ -1,5 +1,5 @@
 {
-    "version": "0.1.9.037",
+    "version": "0.1.9.038",
     "description": "Pure-CPU, no-WebView edition of KuKu Remote for legacy Windows (7 SP1-11).",
     "homepage": "https://remote.kukuvm.com",
     "license": "AGPL-3.0-only",
@@ -9,8 +9,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.037/KuKu-Remote-Lite-windows-x64.exe#/kuku-remote-lite.exe",
-            "hash": "d5cb560476241d1c17a13be0c1cb48fd5de093a554765c1287fdbab53ed2e4aa"
+            "url": "https://github.com/kukuvm/kuku-remote/releases/download/v0.1.9.038/KuKu-Remote-Lite-windows-x64.exe#/kuku-remote-lite.exe",
+            "hash": "8ab270ae5551eed859a2f965fa2987b2d14c428b191bbb3cef3c8366f5ae5e39"
         }
     },
     "shortcuts": [
