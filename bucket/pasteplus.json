@@ -1,5 +1,5 @@
 {
-    "version": "0.22.0",
+    "version": "0.23.0",
     "description": "Native clipboard history, screenshot & scrolling capture, auto-zoom screen recording, pin-to-screen, collage & local Todo/QR workbench.",
     "homepage": "https://pasteplus.akang.store/en",
     "license": {
@@ -13,8 +13,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/k7airos/PastePlus/releases/download/windows-v0.22.0/PastePlus-Windows-0.22.0-52-x64-Portable.zip",
-            "hash": "e9f646c1cd666bec61b4d80ebaa28392f4e6a8469a998b8bc4e7847af45949c7"
+            "url": "https://github.com/k7airos/PastePlus/releases/download/windows-v0.23.0/PastePlus-Windows-0.23.0-56-x64-Portable.zip",
+            "hash": "469a89215a67133b16b10b7893c21fe4f6408ea2275c8ba4eeec9161b80444f8"
         }
     },
     "shortcuts": [
