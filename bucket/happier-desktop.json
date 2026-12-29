@@ -1,13 +1,13 @@
 {
-    "version": "0.2.30",
+    "version": "0.2.31",
     "description": "Web, Desktop & Mobile client and orchestrator for AI coding agents (Desktop)",
     "homepage": "https://happier.dev",
     "license": "MIT",
     "notes": "Requires Microsoft Edge WebView2 Runtime.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/happier-dev/happier/releases/download/ui-desktop-v0.2.30/happier-ui-desktop-windows-x86_64-v0.2.30.exe#/dl.7z",
-            "hash": "9abe94cc268b4832a05b22cc4158da92ccd55a87c74228ef23796a61830a2831"
+            "url": "https://github.com/happier-dev/happier/releases/download/ui-desktop-v0.2.31/happier-ui-desktop-windows-x86_64-v0.2.31.exe#/dl.7z",
+            "hash": "f5bc7d1b82d40d0bdcea29b3069a3743f95a765ed0adc5f67adb92e12bd11002"
         }
     },
     "pre_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\uninstall.exe\" -Force -Recurse -ErrorAction SilentlyContinue",
