@@ -1,12 +1,12 @@
 {
-    "version": "3.7.2",
+    "version": "3.7.4",
     "description": "System tray tool for monitoring battery levels of wireless mice, keyboards, headsets, and gamepads on Windows.",
     "homepage": "https://github.com/xuexinxs/VXE",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/xuexinxs/VXE/releases/download/v3.7.2/VXE.exe",
-            "hash": "a45369ed3a181967fbbf46a9cd26b7ff13f5d5a4f86747d8aab30c75431a9592"
+            "url": "https://github.com/xuexinxs/VXE/releases/download/v3.7.4/VXE.exe",
+            "hash": "37ed7943d548570d473e1bc48fb3f5df9399baabaccf1f225dd97aa403e77a1d"
         }
     },
     "pre_install": [
